@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhanvin | Build • Compete • Create</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+<style>
+html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}.navbar{background:#101d3b}.navbar-brand,.nav-link{color:white!important}.nav-link:hover{color:#8fc5ff!important}section{padding:70px 20px}.hero{background:linear-gradient(135deg,#101d3b,#1769aa);color:white;text-align:center;padding:120px 20px}.hero h1{font-size:58px;font-weight:bold}.hero h2{font-size:25px}.hero button{background:white;color:#101d3b;border:0;padding:12px 25px;border-radius:25px;margin:5px}.title{text-align:center;color:#101d3b;font-weight:bold;margin-bottom:40px}.dark{background:#101d3b;color:white}.dark .title{color:white}.blue{background:#eaf2ff}.card,.lab,.explore,.skill,.achievement,.goal{background:white;border-radius:15px;box-shadow:0 5px 15px #dce2ec;padding:25px;margin-bottom:25px;height:100%}.icon{font-size:44px}.lab{color:#172033}.result{background:#eef4ff;padding:12px;border-radius:8px;margin-top:12px;min-height:30px}.score{background:#101d3b;color:white;border-radius:15px;padding:20px;margin-top:25px}.score b{font-size:32px}.journey{background:white;border-left:5px solid #1769aa;padding:20px;margin-bottom:15px;border-radius:8px}.footer{background:#101d3b;color:white;text-align:center;padding:30px}.clickable{cursor:pointer}.clickable:hover{transform:translateY(-4px);transition:.2s}.badge2{background:#1769aa;color:white;padding:6px 10px;border-radius:15px;margin:3px;display:inline-block}
+</style>
+
+<style>
+  /* ================= V11 VISUAL POLISH - ADDITIONS ONLY ================= */
+
+  .v11-orbit {
+    width: 190px;
+    height: 190px;
+    margin: 35px auto 15px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: v11Spin 12s linear infinite;
+  }
+
+  .v11-orbit-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 90px;
+    height: 90px;
+    margin-left: -45px;
+    margin-top: -45px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transform: translateZ(35px);
+    box-shadow: 0 0 35px rgba(255,255,255,0.25);
+  }
+
+  .v11-orbit-ring {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    transform: rotateX(68deg);
+  }
+
+  .v11-orbit-dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    left: 86px;
+    top: 4px;
+    box-shadow: 0 0 18px white;
+  }
+
+  @keyframes v11Spin {
+    from { transform: rotateY(0deg) rotateX(8deg); }
+    to { transform: rotateY(360deg) rotateX(8deg); }
+  }
+
+  .v11-glow-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .v11-glow-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    right: -65px;
+    top: -65px;
+    background: rgba(23,105,170,0.12);
+    transition: 0.35s;
+  }
+
+  .v11-glow-card:hover::before {
+    transform: scale(2.2);
+  }
+
+  .v11-tilt {
+    transition: transform 0.25s, box-shadow 0.25s;
+    transform-style: preserve-3d;
+  }
+
+  .v11-tilt:hover {
+    transform: perspective(700px) rotateX(4deg) rotateY(-5deg) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(16,29,59,0.18);
+  }
+
+  .v11-feature {
+    background: linear-gradient(135deg, #ffffff, #eaf2ff);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 30px #dce2ec;
+    border: 1px solid #dce2ec;
+  }
+
+  .v11-badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #101d3b;
+    color: white;
+    margin: 4px;
+    font-size: 14px;
+  }
+
+  .v11-meter {
+    height: 12px;
+    border-radius: 20px;
+    background: #dce2ec;
+    overflow: hidden;
+    margin: 10px 0 20px;
+  }
+
+  .v11-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #1769aa;
+    transition: width 1.2s ease;
+  }
+
+  .v11-quiz-option {
+    width: 100%;
+    margin: 5px 0;
+    text-align: left;
+  }
+
+  .v11-cube-scene {
+    width: 150px;
+    height: 150px;
+    margin: 30px auto;
+    perspective: 600px;
+  }
+
+  .v11-cube {
+    width: 100px;
+    height: 100px;
+    margin: 25px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: v11CubeSpin 9s linear infinite;
+  }
+
+  .v11-face {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(23,105,170,0.82);
+    border: 2px solid white;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  .v11-front { transform: translateZ(50px); }
+  .v11-back { transform: rotateY(180deg) translateZ(50px); }
+  .v11-right { transform: rotateY(90deg) translateZ(50px); }
+  .v11-left { transform: rotateY(-90deg) translateZ(50px); }
+  .v11-top { transform: rotateX(90deg) translateZ(50px); }
+  .v11-bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+  @keyframes v11CubeSpin {
+    from { transform: rotateX(-15deg) rotateY(0deg); }
+    to { transform: rotateX(345deg) rotateY(360deg); }
+  }
+
+  .v11-count {
+    font-size: 38px;
+    font-weight: bold;
+    color: #1769aa;
+  }
+
+  .v11-mini-card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    height: 100%;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px #dce2ec;
+  }
+
+  .v11-reveal {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f0f5ff;
+  }
+
+  .v11-command {
+    background: #101d3b;
+    color: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(16,29,59,0.22);
+  }
+
+  .v11-command button {
+    margin: 4px;
+  }
+
+  @media (max-width: 768px) {
+    #home h1 { font-size: 42px; }
+    .v11-orbit { width: 150px; height: 150px; }
+    .v11-orbit-dot { left: 66px; }
+  }
+</style>
+
+
+<style>
+  /* ================= V12 ATTENTION POLISH - ADDITIONS ONLY ================= */
+
+  .v12-attention {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .v12-attention::after {
+    content: "";
+    position: absolute;
+    top: -80%;
+    left: -30%;
+    width: 45%;
+    height: 260%;
+    background: rgba(255,255,255,0.16);
+    transform: rotate(25deg);
+    transition: left 0.8s;
+    pointer-events: none;
+  }
+
+  .v12-attention:hover::after {
+    left: 120%;
+  }
+
+  .v12-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .v12-tagline {
+    font-size: 14px;
+    color: #5d6b82;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+
+  .v12-pulse {
+    animation: v12Pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes v12Pulse {
+    0%, 100% { box-shadow: 0 5px 15px #dce2ec; }
+    50% { box-shadow: 0 10px 28px rgba(23,105,170,0.24); }
+  }
+
+  .v12-stat {
+    text-align: center;
+    padding: 18px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #dce2ec;
+    margin-bottom: 20px;
+  }
+
+  .v12-stat strong {
+    display: block;
+    font-size: 30px;
+    color: #1769aa;
+  }
+
+  .v12-section-intro {
+    max-width: 760px;
+    margin: -20px auto 35px;
+    text-align: center;
+    color: #5d6b82;
+  }
+
+  .v12-now {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  .v12-featured {
+    border: 2px solid #1769aa;
+    position: relative;
+  }
+
+  .v12-featured-label {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #101d3b;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .v12-focus {
+    background: linear-gradient(135deg, #101d3b, #1769aa);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 12px 30px rgba(16,29,59,0.25);
+  }
+
+  .v12-focus h3 { color: white; }
+
+  .v12-small-note {
+    font-size: 13px;
+    color: #68758a;
+  }
+
+  .v12-focus .v12-small-note {
+    color: rgba(255,255,255,0.82);
+  }
+</style>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg"><div class="container"><a class="navbar-brand" href="#home">🚀 Dhanvin</a><button class="navbar-toggler" data-toggle="collapse" data-target="#nav">☰</button><div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ml-auto"><li><a class="nav-link" href="#home">Home</a></li><li><a class="nav-link" href="#about">About</a></li><li><a class="nav-link" href="#academics">Academics</a></li><li><a class="nav-link" href="#achievements">Achievements</a></li><li><a class="nav-link" href="#sports">Sports</a></li><li><a class="nav-link" href="#markets">Markets</a></li><li><a class="nav-link" href="#tech">Tech</a></li><li><a class="nav-link" href="#projects">Projects</a></li><li><a class="nav-link" href="#explore">Explore</a></li><li><a class="nav-link" href="#labs">JS Lab</a></li><li><a class="nav-link" href="#goals">Goals</a></li></ul></div></div></nav>
+
+<section id="home" class="hero"><div class="container"><p>WELCOME TO MY PORTFOLIO</p><h1>Dhanvin</h1><h2>Build • Compete • Create</h2><p>Student • Competitor • Builder • Learner</p><p>Mathematics • Science • Technology • Markets • Sports • Chess • Music • Reading</p><button onclick="welcome()">🚀 Explore My Journey</button><button onclick="motivate()">🎲 Random Motivation</button><p id="heroMsg"></p></div></section>
+
+<section id="about"><div class="container"><h2 class="title">👋 About Me</h2><div class="card"><h3>More Than One Interest</h3><p>I am a student at Vernon Hills High School who enjoys challenging myself in different areas. I like mathematics, science, technology, markets, chess, sports, piano and reading.</p><p>I am preparing for the SAT while learning HTML, CSS, Bootstrap, JavaScript and some Python. I also enjoy space, AI and entrepreneurship.</p></div></div></section>
+
+<section id="academics" class="blue"><div class="container"><h2 class="title">📚 Academics & Learning</h2><div class="row"><div class="col-md-4"><div class="skill text-center"><div class="icon">🧮</div><h4>Mathematics</h4><p>Problem solving and mathematical reasoning.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🧪</div><h4>Science</h4><p>Science Olympiad and STEM learning.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">📖</div><h4>SAT</h4><p>Long-term preparation in math and English.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">📚</div><h4>Reading</h4><p>Learning beyond the classroom through books.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">💡</div><h4>Problem Solving</h4><p>Applying ideas to projects and competitions.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🤖</div><h4>Future Learning</h4><p>AI, space technology and entrepreneurship.</p></div></div></div></div></section>
+
+<section id="achievements"><div class="container"><h2 class="title">🏆 Achievements & Competition</h2><div class="row"><div class="col-md-6"><div class="achievement"><h4>🥇 Science Olympiad</h4><p>I won 1st place at the Science Olympiad state competition.</p></div></div><div class="col-md-6"><div class="achievement"><h4>♟️ Chess</h4><p>I play chess and have competed in tournaments.</p></div></div><div class="col-md-6"><div class="achievement"><h4>🏃 Track</h4><p>I compete in track and have reached sectionals.</p></div></div><div class="col-md-6"><div class="achievement"><h4>🏅 Competitive Mindset</h4><p>I enjoy improving through academics, sports and competitions.</p></div></div></div></div></section>
+
+<section id="sports" class="blue"><div class="container"><h2 class="title">🏅 Sports</h2><div class="row"><div class="col-md-3"><div class="skill text-center"><div class="icon">🏃</div><h4>Track</h4><p>Sectional experience.</p></div></div><div class="col-md-3"><div class="skill text-center"><div class="icon">🏸</div><h4>Badminton</h4><p>Training and competition.</p></div></div><div class="col-md-3"><div class="skill text-center"><div class="icon">🏊</div><h4>Swimming</h4><p>Swimming experience.</p></div></div><div class="col-md-3"><div class="skill text-center"><div class="icon">♟️</div><h4>Chess</h4><p>Tournament experience.</p></div></div></div><div class="card"><h3>🎹 Creative Side</h3><p>I also play piano and enjoy reading.</p></div></div></section>
+
+<section id="markets"><div class="container"><h2 class="title">📈 Markets & Trading</h2><div class="card"><h3>Learning How Markets Move</h3><p>I have been learning about trading, market breadth and TMPV: Trend, Momentum, Price Action and Volume.</p><div class="row text-center"><div class="col-md-3"><h4>📊 Trend</h4><p>Direction.</p></div><div class="col-md-3"><h4>⚡ Momentum</h4><p>Strength.</p></div><div class="col-md-3"><h4>💹 Price Action</h4><p>Price behavior.</p></div><div class="col-md-3"><h4>📦 Volume</h4><p>Activity.</p></div></div><div class="alert alert-info">Market tools below use fictional demo data for learning, not real-money trading advice.</div></div></div></section>
+
+<section id="tech" class="blue"><div class="container"><h2 class="title">💻 Technology</h2><div class="row"><div class="col-md-4"><div class="skill text-center"><div class="icon">🌐</div><h4>HTML</h4><p>Structure, forms and content.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🎨</div><h4>CSS</h4><p>Design, layouts, spacing and effects.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🧩</div><h4>Bootstrap</h4><p>Responsive grids, navbar, cards and forms.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">⚡</div><h4>JavaScript</h4><p>Functions, arrays, objects, DOM, JSON and async code.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🐍</div><h4>Python</h4><p>Beginning level and continuing to learn.</p></div></div><div class="col-md-4"><div class="skill text-center"><div class="icon">🚀</div><h4>Future</h4><p>AI, space technology and entrepreneurship.</p></div></div></div></div></section>
+
+<section id="projects"><div class="container"><h2 class="title">🚀 Projects</h2><input id="projectSearch" class="form-control mb-3" placeholder="🔎 Search projects..." onkeyup="searchProjects()"><button class="btn btn-primary mr-2" onclick="sortAZ()">A → Z</button><button class="btn btn-primary mr-2" onclick="sortZA()">Z → A</button><button class="btn btn-secondary" onclick="reverseProjects()">Reverse</button><div class="row mt-4" id="projectArea"></div><p id="projectCount" class="font-weight-bold"></p></div></section>
+
+<section id="explore" class="blue"><div class="container"><h2 class="title">🧭 Explore My World</h2><p class="text-center">Try mini experiences connecting my interests with programming.</p><div class="row"><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('brain')"><div class="icon">🧠</div><h4>Brain Arena</h4><p>Math challenge.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('chess')"><div class="icon">♟️</div><h4>Chess Arena</h4><p>Strategy question.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('science')"><div class="icon">🧪</div><h4>Science Challenge</h4><p>Science question.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('market')"><div class="icon">📈</div><h4>Market Explorer</h4><p>Demo market data.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('reaction')"><div class="icon">🏃</div><h4>Reaction Challenge</h4><p>Reaction timing.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('athlete')"><div class="icon">🏅</div><h4>Athlete Dashboard</h4><p>My sports.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('piano')"><div class="icon">🎹</div><h4>Piano Challenge</h4><p>Guess a note.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('reading')"><div class="icon">📚</div><h4>Reading Randomizer</h4><p>Pick a reading idea.</p></div></div><div class="col-md-4"><div class="explore clickable text-center" onclick="openExplore('idea')"><div class="icon">💡</div><h4>Idea Generator</h4><p>Create a project idea.</p></div></div><div class="col-md-12"><div class="explore clickable text-center" onclick="futureMission()"><div class="icon">🚀</div><h4>Future Mission</h4><p>Start the mission.</p></div></div></div><div class="card mt-4"><h3 id="exploreTitle">Choose an experience.</h3><div id="exploreContent"></div></div><div class="score"><h3>🏆 Explore Scoreboard</h3><div class="row text-center"><div class="col-md-3"><b id="brainScore">0</b><p>Brain</p></div><div class="col-md-3"><b id="chessScore">0</b><p>Chess</p></div><div class="col-md-3"><b id="scienceScore">0</b><p>Science</p></div><div class="col-md-3"><b id="totalScore">0</b><p>Total</p></div></div></div></div></section>
+
+<section id="labs" class="dark"><div class="container"><h2 class="title">⚡ JavaScript Lab</h2><p class="text-center mb-5">A clear demonstration of JavaScript concepts learned in class.</p><div class="row"><div class="col-md-6"><div class="lab"><h4>🎲 Random Motivation</h4><button class="btn btn-primary" onclick="motivate()">Try It</button><div class="result" id="motivationResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>🏷️ Map My Skills</h4><button class="btn btn-primary" onclick="mapSkills()">Map Skills</button><div class="result" id="mapResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>🔤 Data Type Checker</h4><input id="typeInput" class="form-control" placeholder="Type something"><button class="btn btn-primary mt-2" onclick="checkType()">typeof</button><button class="btn btn-secondary mt-2" onclick="toNumber()">Number()</button><div class="result" id="typeResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>🔎 Search & Replace</h4><input id="searchWord" class="form-control" placeholder="Search word"><button class="btn btn-primary mt-2" onclick="searchStory()">Search</button><input id="replaceWord" class="form-control mt-2" placeholder="Replacement"><button class="btn btn-secondary mt-2" onclick="replaceStory()">Replace</button><div class="result" id="searchResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>💾 JSON Profile</h4><button class="btn btn-primary" onclick="loadJSON()">Save & Load</button><div class="result" id="jsonResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>🛡️ Error Catcher</h4><input id="errorInput" type="number" class="form-control" placeholder="1 to 100"><button class="btn btn-primary mt-2" onclick="testError()">Test</button><div class="result" id="errorResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>⏳ Async Demo</h4><button class="btn btn-primary" onclick="asyncDemo()">Start</button><div class="result" id="asyncResult"></div></div></div><div class="col-md-6"><div class="lab"><h4>⏱️ Portfolio Timer</h4><div class="result" id="timer">0 seconds</div></div></div></div></div></section>
+
+<section><div class="container"><h2 class="title">🛣️ My Learning Journey</h2><div class="journey"><h4>1️⃣ HTML</h4><p>Structure, forms, buttons and sections.</p></div><div class="journey"><h4>2️⃣ CSS</h4><p>Design, spacing, colors, layouts and effects.</p></div><div class="journey"><h4>3️⃣ Bootstrap</h4><p>Bootstrap helps me create responsive layouts, cards, buttons and navigation efficiently.</p></div><div class="journey"><h4>4️⃣ JavaScript</h4><p>Variables, functions, if/else, loops, arrays, objects, DOM, sort, reverse, map, classes, JSON, errors, timers, Promise, async and await.</p></div><div class="journey"><h4>5️⃣ Python</h4><p>Beginning level and continuing to learn.</p></div></div></section>
+
+<section id="goals" class="blue"><div class="container"><h2 class="title">🎯 Future Goals</h2><div class="row"><div class="col-md-4"><div class="goal text-center"><h4>📖 SAT</h4><p>Keep improving academically.</p></div></div><div class="col-md-4"><div class="goal text-center"><h4>💻 Programming</h4><p>Grow in Python and JavaScript.</p></div></div><div class="col-md-4"><div class="goal text-center"><h4>🤖 AI</h4><p>Build useful AI projects.</p></div></div><div class="col-md-4"><div class="goal text-center"><h4>🚀 Space</h4><p>Explore rockets and space technology.</p></div></div><div class="col-md-4"><div class="goal text-center"><h4>💡 Entrepreneurship</h4><p>Turn useful ideas into products.</p></div></div><div class="col-md-4"><div class="goal text-center"><h4>🏆 Competition</h4><p>Keep challenging myself.</p></div></div></div></div></section>
+
+<section><div class="container"><h2 class="title">📬 Contact</h2><div class="card"><form id="contactForm"><input id="contactName" class="form-control mb-3" placeholder="Your Name" required minlength="3"><input id="contactEmail" type="email" class="form-control mb-3" placeholder="Your Email" required><textarea id="contactMessage" class="form-control mb-3" placeholder="Your Message" required minlength="5"></textarea><button type="button" class="btn btn-primary" onclick="sendMessage()">Send Message</button></form><p id="contactResult" class="mt-3"></p></div></div></section>
+
+<footer class="footer"><p>🚀 Dhanvin | Build • Compete • Create</p><p>Mathematics • Science • Technology • Markets • Sports • Chess • Music</p><p>Built with HTML, CSS, Bootstrap & JavaScript</p></footer>
+
+<script>
+var story="I am a student who enjoys mathematics science technology chess badminton track swimming piano reading trading and programming.";
+var seconds=0;
+var motivations=["Keep building. 🚀","Small improvements become powerful when you keep learning and building.","Every project teaches something new.","Stay curious. Keep learning.","Think big. Start small. Build."];
+var skills=["Variables","Functions","If / Else","Loops","Arrays","sort()","reverse()","map()","Objects","Classes","constructor","this","new","DOM","typeof","String()","Number()","search()","replace()","JSON","try/catch","throw","setTimeout()","setInterval()","Promise","async","await"];
+var projects=[{name:"Lucky Draw",description:"Number guessing game using random numbers and validation.",skills:"if/else, Math.random(), DOM"},{name:"Student Study Planner",description:"A planner using tasks and JavaScript.",skills:"arrays, objects, DOM"},{name:"Delivery Tracker",description:"Delivery simulation using JSON, delay, async and await.",skills:"JSON, Promise, async, await"},{name:"Market Explorer",description:"Fictional market-data explorer based on trading concepts.",skills:"arrays, objects, sort()"},{name:"Science Challenge",description:"Interactive science quiz.",skills:"arrays, objects, score, DOM"},{name:"Portfolio Website",description:"A personal website combining my interests, achievements, skills and interactive features.",skills:"HTML, CSS, Bootstrap, JavaScript"}];
+function welcome(){document.getElementById("heroMsg").innerHTML="🚀 Welcome to my journey. Explore, compete and build!";}
+function motivate(){var n=Math.floor(Math.random()*motivations.length);var m=motivations[n];document.getElementById("heroMsg").innerHTML=m;document.getElementById("motivationResult").innerHTML=m;}
+function displayProjects(list){var a=document.getElementById("projectArea");a.innerHTML="";var i=0;while(i<list.length){a.innerHTML+="<div class='col-md-4'><div class='project-card'><h4>🚀 "+list[i].name+"</h4><p>"+list[i].description+"</p><p><b>Skills:</b> "+list[i].skills+"</p></div></div>";i++;}document.getElementById("projectCount").textContent="Showing "+list.length+" project(s).";}
+function sortAZ(){projects.sort(function(a,b){return a.name<b.name?-1:a.name>b.name?1:0});displayProjects(projects)}
+function sortZA(){projects.sort(function(a,b){return a.name<b.name?1:a.name>b.name?-1:0});displayProjects(projects)}
+function reverseProjects(){projects.reverse();displayProjects(projects)}
+function searchProjects(){var w=document.getElementById("projectSearch").value.toLowerCase(),r=[],i=0;while(i<projects.length){if(projects[i].name.toLowerCase().search(w)!=-1||projects[i].description.toLowerCase().search(w)!=-1)r.push(projects[i]);i++;}displayProjects(r)}
+function mapSkills(){document.getElementById("mapResult").innerHTML=skills.map(function(s){return "<span class='badge2'>"+s+"</span>"}).join(" ")}
+function checkType(){var v=document.getElementById("typeInput").value;document.getElementById("typeResult").innerHTML="Value: "+v+"<br>Type: "+typeof v}
+function toNumber(){var v=document.getElementById("typeInput").value,n=Number(v);document.getElementById("typeResult").innerHTML="Original: "+v+"<br>Number(): "+n+"<br>New type: "+typeof n}
+function searchStory(){var w=document.getElementById("searchWord").value,p=story.search(w);document.getElementById("searchResult").innerHTML=p==-1?"❌ Word not found.":"✅ Found at position "+p+"."}
+function replaceStory(){var w=document.getElementById("replaceWord").value;if(w==""){document.getElementById("searchResult").innerHTML="Enter a replacement.";return}document.getElementById("searchResult").innerHTML=story.replace("student",w)}
+var profile={name:"Dhanvin",grade:9,school:"Vernon Hills High School",skills:["HTML","CSS","Bootstrap","JavaScript","Python"]};
+function loadJSON(){var text=JSON.stringify(profile),loaded=JSON.parse(text);document.getElementById("jsonResult").innerHTML="JSON:<br>"+text+"<br><br>Loaded name: "+loaded.name+"<br>School: "+loaded.school}
+function testError(){try{var n=document.getElementById("errorInput").value;if(n==""||Number(n)<1||Number(n)>100)throw "Enter 1 to 100.";document.getElementById("errorResult").innerHTML="✅ Valid: "+Number(n)}catch(e){document.getElementById("errorResult").innerHTML="❌ Error caught: "+e}}
+function delay(ms){return new Promise(function(resolve){setTimeout(resolve,ms)})}
+async function asyncDemo(){document.getElementById("asyncResult").innerHTML="⏳ Starting...";await delay(1500);document.getElementById("asyncResult").innerHTML="⚡ Step 1 complete.";await delay(1500);document.getElementById("asyncResult").innerHTML="🎉 Async finished!"}
+var brain=[{q:"17 × 8 = ?",a:136},{q:"144 ÷ 12 = ?",a:12},{q:"25% of 80 = ?",a:20}],bi=0,bs=0,cs=0,ss=0;
+function openExplore(type){var t=document.getElementById("exploreTitle"),c=document.getElementById("exploreContent");if(type=="brain"){t.textContent="🧠 Brain Arena";bi=Math.floor(Math.random()*brain.length);c.innerHTML="<p><b>"+brain[bi].q+"</b></p><input id='ba' type='number' class='form-control' placeholder='Answer'><button class='btn btn-primary mt-2' onclick='checkBrain()'>Check</button><div class='result' id='br'></div>"}else if(type=="chess"){t.textContent="♟️ Chess Arena";c.innerHTML="<p><b>Before making a move, what should you check?</b></p><button class='btn btn-outline-primary m-1' onclick='chess(true)'>Opponent threats</button><button class='btn btn-outline-primary m-1' onclick='chess(false)'>Only my attack</button><div class='result' id='cr'></div>"}else if(type=="science"){t.textContent="🧪 Science Challenge";c.innerHTML="<p><b>Which is a good scientific habit?</b></p><button class='btn btn-outline-primary m-1' onclick='science(true)'>Record observations carefully</button><button class='btn btn-outline-primary m-1' onclick='science(false)'>Ignore measurements</button><div class='result' id='sr'></div>"}else if(type=="market")market(t,c);else if(type=="reaction")reaction(t,c);else if(type=="athlete"){t.textContent="🏅 Athlete Dashboard";c.innerHTML="<div class='row text-center'><div class='col-md-3'><h4>🏃 Track</h4><p>Sectionals</p></div><div class='col-md-3'><h4>🏸 Badminton</h4><p>Training</p></div><div class='col-md-3'><h4>🏊 Swimming</h4><p>Experience</p></div><div class='col-md-3'><h4>♟️ Chess</h4><p>Tournaments</p></div></div>"}else if(type=="piano")piano(t,c);else if(type=="reading"){t.textContent="📚 Reading Randomizer";c.innerHTML="<button class='btn btn-primary' onclick='book()'>🎲 Pick</button><div class='result' id='book'></div>"}else if(type=="idea"){t.textContent="💡 Idea Generator";c.innerHTML="<button class='btn btn-primary' onclick='idea()'>Generate Idea</button><div class='result' id='idea'></div>"}}
+function scores(){document.getElementById("brainScore").textContent=bs;document.getElementById("chessScore").textContent=cs;document.getElementById("scienceScore").textContent=ss;document.getElementById("totalScore").textContent=bs+cs+ss}
+function checkBrain(){if(Number(document.getElementById("ba").value)==brain[bi].a){bs++;document.getElementById("br").innerHTML="🎉 Correct!"}else document.getElementById("br").innerHTML="❌ Answer: "+brain[bi].a;scores()}
+function chess(ok){if(ok){cs++;document.getElementById("cr").innerHTML="♟️ Correct! Consider your opponent's threats."}else document.getElementById("cr").innerHTML="Try again.";scores()}
+function science(ok){if(ok){ss++;document.getElementById("sr").innerHTML="🧪 Correct! Careful observations matter."}else document.getElementById("sr").innerHTML="Try again.";scores()}
+var marketData=[{n:"ALPHA",p:124,v:82000,tr:"↑"},{n:"BETA",p:87,v:31000,tr:"↓"},{n:"GAMMA",p:156,v:95000,tr:"↑"},{n:"DELTA",p:102,v:71000,tr:"↑"},{n:"OMEGA",p:64,v:25000,tr:"↓"}];
+function market(t,c){t.textContent="📈 Market Explorer";c.innerHTML="<button class='btn btn-primary mr-2' onclick='marketPrice()'>Sort Price</button><button class='btn btn-primary' onclick='marketVol()'>Sort Volume</button><div class='table-responsive mt-3'><table class='table table-bordered bg-white'><thead><tr><th>Symbol</th><th>Price</th><th>Volume</th><th>Trend</th></tr></thead><tbody id='mt'></tbody></table></div>";renderMarket()}
+function renderMarket(){var x=document.getElementById("mt");if(!x)return;x.innerHTML="";var i=0;while(i<marketData.length){x.innerHTML+="<tr><td>"+marketData[i].n+"</td><td>$"+marketData[i].p+"</td><td>"+marketData[i].v+"</td><td>"+marketData[i].tr+"</td></tr>";i++}}
+function marketPrice(){marketData.sort(function(a,b){return b.p-a.p});renderMarket()}
+function marketVol(){marketData.sort(function(a,b){return b.v-a.v});renderMarket()}
+var reactionStart=0;function reaction(t,c){t.textContent="🏃 Reaction Challenge";reactionStart=0;c.innerHTML="<p>Wait for green, then click.</p><button id='rb' class='btn btn-secondary' onclick='reactionClick()'>WAIT...</button><div class='result' id='rr'></div>";setTimeout(function(){reactionStart=new Date().getTime();var b=document.getElementById("rb");if(b){b.textContent="🟢 CLICK!";b.className="btn btn-success"}},Math.floor(Math.random()*3000)+1500)}
+function reactionClick(){if(reactionStart==0){document.getElementById("rr").innerHTML="⏳ Wait for green!";return}var ms=new Date().getTime()-reactionStart;document.getElementById("rr").innerHTML="Your reaction: "+ms+" ms";reactionStart=0}
+var notes=["C","D","E","F","G","A","B"],answer="";function piano(t,c){t.textContent="🎹 Piano Challenge";answer=notes[Math.floor(Math.random()*notes.length)];c.innerHTML="<p>Find this note: <b>"+answer+"</b></p><div id='pb'></div><div class='result' id='pr'></div>";var i=0;while(i<notes.length){document.getElementById("pb").innerHTML+="<button class='btn btn-outline-primary m-1' onclick=\"pcheck('"+notes[i]+"')\">"+notes[i]+"</button>";i++}}
+function pcheck(n){document.getElementById("pr").innerHTML=n==answer?"🎉 Correct!":"Try again."}
+var books=["A mystery book","A science book","A technology book","A biography","A fiction book","A history book"];function book(){document.getElementById("book").innerHTML="📖 Explore: <b>"+books[Math.floor(Math.random()*books.length)]+"</b>"}
+var problems=["Students forget assignments","Students have trouble finding school activities","Students want a better study routine","Students need useful school resources"],tech=["website","mobile app","AI assistant","dashboard"];function idea(){var p=problems[Math.floor(Math.random()*problems.length)],t=tech[Math.floor(Math.random()*tech.length)];document.getElementById("idea").innerHTML="<b>Problem:</b> "+p+"<br><b>Technology:</b> "+t+"<br><br>💡 Build a solution using a "+t+"."}
+async function futureMission(){var t=document.getElementById("exploreTitle"),c=document.getElementById("exploreContent");t.textContent="🚀 Future Mission";c.innerHTML="Preparing...";await delay(800);c.innerHTML="3...";await delay(800);c.innerHTML="2...";await delay(800);c.innerHTML="1...";await delay(800);c.innerHTML="🚀 MISSION STARTED — Keep learning. Keep competing. Keep building."}
+function sendMessage(){var f=document.getElementById("contactForm");if(!f.checkValidity()){f.reportValidity();return}var n=document.getElementById("contactName").value;document.getElementById("contactResult").innerHTML="⏳ Preparing...";setTimeout(function(){document.getElementById("contactResult").innerHTML="✅ Thanks, "+n+"! Your message is ready."},1200)}
+setInterval(function(){seconds++;document.getElementById("timer").textContent=seconds+" seconds spent exploring my portfolio."},1000);
+displayProjects(projects);scores();
+</script>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script><script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body></html>
